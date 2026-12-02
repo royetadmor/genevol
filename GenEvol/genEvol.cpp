@@ -44,7 +44,9 @@ int main(int args, char **argv) {
     std::shared_ptr<bpp::PhyloTree> tree_ = std::move(reader.readPhyloTree(m->treeFilePath_));
     m->validateTree(tree_);
     double scale_tree_factor = TreeUtils::getTreeScalingFactor(m, tree_);
+    std::cout << "Tree total length before scaling: " << TreeUtils::getTotalLength(tree_) << std::endl;
     tree_->scaleTree(scale_tree_factor);
+    std::cout << "Tree total length after scaling:  " << TreeUtils::getTotalLength(tree_) << std::endl;
 
     // Define substitution parameters
     auto paramMap = m->paramMap_;
