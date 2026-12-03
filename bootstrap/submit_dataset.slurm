@@ -18,7 +18,7 @@ OUTPUT_DIR="${1:?output_dir required}"
 SEED="${2:?seed required}"
 N_REPS="${3:-100}"
 
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="/groups/itay_mayrose_nosnap/royetadmor/genevol_proj/genevol"
 
 python "${REPO_ROOT}/bootstrap/generate_sample.py" \
     --sample-id  "$SLURM_ARRAY_TASK_ID" \
