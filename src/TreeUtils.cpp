@@ -5,14 +5,12 @@
 #include <Bpp/Phyl/Tree/PhyloBranch.h>
 
 double TreeUtils::getTotalLength(std::shared_ptr<bpp::PhyloTree> tree) {
-    double treeLength = 0;
+    double total = 0.0;
     Vdouble branchLengths = tree->getBranchLengths();
-    for (size_t i = 0; i < branchLengths.size(); i++){
-        treeLength += branchLengths[i];
-    }
-    return treeLength;
+    for (size_t i = 0; i < branchLengths.size(); i++)
+        total += branchLengths[i];
+    return total;
 }
-
 
 int TreeUtils::countUniqueStates(const Site site) {
     std::set<int> uniqueStates;
@@ -137,17 +135,21 @@ std::vector<uint> TreeUtils::collectWgdEdgesInOrder(std::shared_ptr<bpp::PhyloTr
 double TreeUtils::getTreeScalingFactor(ModelParameters* m, std::shared_ptr<bpp::PhyloTree> tree) {
     auto container = m->container_;
     if (m->branchMul_ != -999) {
+        std::cout << "Tree scaling factor (manual override): " << m->branchMul_ << std::endl;
         return m->branchMul_;
     }
     int uniqueStateCount = 0;
-    // Iterate over all sites (columns)
     for (size_t i = 0; i < container->getNumberOfSites(); i++) {
         const Site site = container->site(i);
         uniqueStateCount += countUniqueStates(site);
     }
-    double avgUniqueStateCount = uniqueStateCount/container->getNumberOfSites();
+    double avgUniqueStateCount = uniqueStateCount / container->getNumberOfSites();
     double totalLength = getTotalLength(tree);
-    return avgUniqueStateCount/totalLength;
+    double factor = avgUniqueStateCount / totalLength;
+    std::cout << "Tree scaling factor: " << factor
+              << "  (avg unique states per site = " << avgUniqueStateCount
+              << ", total tree length = " << totalLength << ")" << std::endl;
+    return factor;
 }
 void TreeUtils::collapseWgdNodes(std::shared_ptr<bpp::PhyloTree> tree)
 {

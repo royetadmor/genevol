@@ -11,8 +11,8 @@ OUT_DIR="${1}"
 PARAM_FILE="${2}"
 BOOTSTRAP_SCRIPT="${3}"
 
-python3 "${BOOTSTRAP_SCRIPT}" \
+python "${BOOTSTRAP_SCRIPT}" \
     --run-rep \
     --rep-id "$SLURM_ARRAY_TASK_ID" \
-    --out-dir "$OUT_DIR" \
+    --output-dir "$OUT_DIR" \
     --param-file "$PARAM_FILE"
