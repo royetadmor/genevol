@@ -24,4 +24,5 @@ python "${REPO_ROOT}/bootstrap/generate_sample.py" \
     --sample-id  "$SLURM_ARRAY_TASK_ID" \
     --n-replicates "$N_REPS" \
     --output-dir "$OUTPUT_DIR" \
-    --seed       "$SEED"
+    --seed       "$SEED" \
+    --hpc
