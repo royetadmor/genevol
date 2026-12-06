@@ -2,7 +2,7 @@
 #SBATCH --job-name=genevol_bootstrap
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
-#SBATCH --time=04:00:00
+#SBATCH --time=08:00:00
 #SBATCH -A itaym-users_v2
 #SBATCH -p itaym-pool
 #SBATCH --qos=owner
