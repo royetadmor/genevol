@@ -1,9 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=genevol_dataset
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem=8G
 #SBATCH --time=24:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=10G
 #SBATCH -A itaym-users_v2
 #SBATCH -p itaym-pool
 #SBATCH --qos=owner
@@ -20,7 +20,7 @@ N_REPS="${3:-100}"
 
 REPO_ROOT="/groups/itay_mayrose_nosnap/royetadmor/genevol_proj/genevol"
 
-python "${REPO_ROOT}/bootstrap/generate_sample.py" \
+HOME="/groups/itay_mayrose_nosnap/royetadmor/genevol_proj/genevol" python "${REPO_ROOT}/bootstrap/generate_sample.py" \
     --sample-id  "$SLURM_ARRAY_TASK_ID" \
     --n-replicates "$N_REPS" \
     --output-dir "$OUTPUT_DIR" \
