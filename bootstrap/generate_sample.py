@@ -111,10 +111,13 @@ def main():
                         help='Root directory; sample written to <output-dir>/sample_NNNN/')
     parser.add_argument('--seed',         type=int, default=42,
                         help='Base RNG seed; actual seed = seed + sample_id')
-    parser.add_argument('--hpc',          action='store_true',
+    parser.add_argument('--hpc',           action='store_true',
                         help='Run bootstrap replicates as a SLURM array job')
-    parser.add_argument('--test',         action='store_true',
+    parser.add_argument('--test',          action='store_true',
                         help='Pin n_species=4, n_sites=200, n_replicates=5 for fast smoke-testing')
+    parser.add_argument('--tree-size-range', type=int, nargs=2, default=[4, 50],
+                        metavar=('MIN', 'MAX'),
+                        help='Species count range for tree generation (default: 4 50)')
     args = parser.parse_args()
 
     if args.test and args.n_replicates == 100:
@@ -131,7 +134,7 @@ def main():
           + ('  [TEST MODE]' if args.test else ''))
 
     # 1. Sample configuration
-    config = sample_config(rng)
+    config = sample_config(rng, n_species_range=args.tree_size_range)
     if args.test:
         config['n_species'] = 4
         config['n_sites']   = 200

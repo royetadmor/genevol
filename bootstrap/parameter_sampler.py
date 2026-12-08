@@ -10,7 +10,6 @@ import os
 # ── Sampling ranges ────────────────────────────────────────────────────────────
 
 N_SITES_OPTIONS   = [100, 200, 500, 700, 1000]
-N_SPECIES_RANGE   = (4, 50)
 GAIN_RANGE        = (0.1, 20.0)
 LOSS_RANGE        = (0.1, 20.0)
 INNOVATION_MIN    = 0.001
@@ -22,12 +21,12 @@ EXTINCTION_FRAC_RANGE = (0.0, 0.5)
 
 # ── Config sampling ────────────────────────────────────────────────────────────
 
-def sample_config(rng):
+def sample_config(rng, n_species_range):
     """Draw one random configuration. Enforces gain > innovation, loss > elimination."""
     gain = rng.uniform(*GAIN_RANGE)
     loss = rng.uniform(*LOSS_RANGE)
     return {
-        'n_species':   rng.randint(*N_SPECIES_RANGE),
+        'n_species':   rng.randint(*n_species_range),
         'n_sites':     rng.choice(N_SITES_OPTIONS),
         'gain':        gain,
         'loss':        loss,

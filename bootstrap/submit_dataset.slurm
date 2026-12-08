@@ -9,14 +9,16 @@
 #SBATCH --qos=owner
 
 # Usage:
-#   sbatch --array=0-N submit_dataset.slurm <output_dir> <seed> [n_replicates]
+#   sbatch --array=0-N submit_dataset.slurm <output_dir> <seed> [n_replicates] [min_tree] [max_tree]
 #
-# Example — generate 100 samples with 200 bootstrap reps each:
-#   sbatch --array=0-99 submit_dataset.slurm /path/to/output 42 200
+# Example — generate 100 samples with 200 bootstrap reps, trees 4-20 species:
+#   sbatch --array=0-99 submit_dataset.slurm /path/to/output 42 200 4 20
 
 OUTPUT_DIR="${1:?output_dir required}"
 SEED="${2:?seed required}"
 N_REPS="${3:-100}"
+MIN_TREE="${4:-4}"
+MAX_TREE="${5:-50}"
 
 REPO_ROOT="/groups/itay_mayrose_nosnap/royetadmor/genevol_proj/genevol"
 
@@ -25,4 +27,5 @@ HOME="/groups/itay_mayrose_nosnap/royetadmor/genevol_proj/genevol" python "${REP
     --n-replicates "$N_REPS" \
     --output-dir "$OUTPUT_DIR" \
     --seed       "$SEED" \
+    --tree-size-range "$MIN_TREE" "$MAX_TREE" \
     --hpc

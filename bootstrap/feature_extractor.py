@@ -129,11 +129,20 @@ def _ml_features(ml_params):
         ('elimination', 'ml_elimination'),
     ]:
         for name, val in ml_params.items():
-            if re.match(rf'GeneCount\.{rate_type}0_0', name):
+            if re.match(rf'GeneCount\.{rate_type}0_1', name):
                 features[feat_key] = val
                 break
     if 'Poisson.lambda' in ml_params:
         features['ml_root_lambda'] = ml_params['Poisson.lambda']
+
+    # Interaction features
+    if 'ml_gain' in features and 'ml_loss' in features:
+        features['ml_gain_minus_loss'] = features['ml_gain'] - features['ml_loss']
+    if 'ml_innovation' in features and 'ml_elimination' in features:
+        features['ml_innovation_minus_elimination'] = (
+            features['ml_innovation'] - features['ml_elimination']
+        )
+
     return features
 
 
