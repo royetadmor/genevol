@@ -265,7 +265,7 @@ def run_hpc(args):
     result = subprocess.run(
         [
             'sbatch', '--parsable',
-            f'--array=1-{n_reps}%50',
+            f'--array=1-{n_reps}',
             f'--output={os.path.join(logs_dir, "bootstrap_%A_%a.out")}',
             f'--error={os.path.join(logs_dir, "bootstrap_%A_%a.err")}',
             SLURM_SCRIPT, out_dir, param_file, os.path.join(SCRIPT_DIR, 'parametric_bootstrap.py'),
