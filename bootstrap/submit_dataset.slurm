@@ -3,7 +3,7 @@
 #SBATCH --ntasks=1
 #SBATCH --time=24:00:00
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=10G
+#SBATCH --mem=8G
 #SBATCH -A itaym-users_v2
 #SBATCH -p itaym-pool
 #SBATCH --qos=owner

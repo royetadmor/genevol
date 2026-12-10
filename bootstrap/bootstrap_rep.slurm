@@ -1,10 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=genevol_bootstrap
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=8G
-#SBATCH --time=08:00:00
+#SBATCH --mem=2G
+#SBATCH --time=12:00:00
 #SBATCH -A itaym-users_v2
 #SBATCH -p itaym-pool
+#SBATCH --constraint="amd"
 #SBATCH --qos=owner
 
 OUT_DIR="${1}"
