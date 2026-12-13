@@ -39,8 +39,6 @@ def run_simulation(config, sample_dir):
         ('_numSites',        str(config['n_sites'])),
         ('_seed',            str(config['seed'])),
         ('_rootLambda',      str(config['root_lambda'])),
-        ('_minState',        '0'),
-        ('_maxState',        '200'),
         ('_branchMul',       str(config['branch_mul'])),
         ('_gain',            str(config['gain'])),
         ('_loss',            str(config['loss'])),
@@ -77,8 +75,6 @@ def write_bootstrap_param_file(config, fasta_path, sample_dir):
         ('_lossFunc',        'CONST'),
         ('_innovationFunc',  'CONST'),
         ('_eliminationFunc', 'CONST'),
-        ('_minState',        '0'),
-        ('_maxState',        '200'),
     ]
     write_param_file(param_path, entries)
     return param_path
