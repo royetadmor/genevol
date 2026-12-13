@@ -210,10 +210,19 @@ void LikelihoodUtils::printResults(SingleProcessPhyloLikelihood* lik, bool print
     std::cout << "AIC score: " << aic << std::endl;
 
     ParameterList params = lik->getParameters();
+    double totalTreeLength = 0.0;
+    for (size_t i = 0; i < params.size(); ++i) {
+        if (params[i].getName().find("BrLen") != std::string::npos)
+            totalTreeLength += params[i].getValue();
+    }
+
     std::cout << "Parameter values:" << std::endl;
     for (size_t i = 0; i < params.size(); ++i) {
-        if (params[i].getName().find("BrLen") == std::string::npos) { // Print non-branch length params
-            std::cout << "  " << params[i].getName() << " = " << params[i].getValue() << std::endl;
+        if (params[i].getName().find("BrLen") == std::string::npos) {
+            std::cout << "  " << params[i].getName() << " = " << params[i].getValue();
+            if (params[i].getName().find("GeneCount") != std::string::npos)
+                std::cout << "  (expected events: " << params[i].getValue() * totalTreeLength << ")";
+            std::cout << std::endl;
         }
     }
 
