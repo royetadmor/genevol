@@ -39,6 +39,7 @@ def run_simulation(config, sample_dir):
         ('_numSites',        str(config['n_sites'])),
         ('_seed',            str(config['seed'])),
         ('_rootLambda',      str(config['root_lambda'])),
+        ('_maxState',        '200'),
         ('_branchMul',       str(config['branch_mul'])),
         ('_gain',            str(config['gain'])),
         ('_loss',            str(config['loss'])),
